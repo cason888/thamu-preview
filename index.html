@@ -595,7 +595,7 @@ const zhJ=T=>{const Q={".":"。",",":"，",":":"：",";":"；"},d=/\d/;let p="";
 // money, dates and times never wrap: wrap each in <span class="nw"> (nodes already inside one are left alone)
 const zhR=/RM ?[\d,.]*\d|\d{1,2}月\d{1,2}日(?: 周[一二三四五六日])?|(?:凌晨|上午|中午|下午|晚上)\d{1,2}(?::\d\d|点)/g,zhQ=new RegExp(zhR.source);
 const zhN=T=>{for(const n of T){const v=n.nodeValue,e=n.parentElement;if(!e||e.classList.contains("nw")||e.matches(".tile b,.stl b,.big3")||!zhQ.test(v)||/flex|grid/.test(getComputedStyle(e).display))continue;const f=document.createDocumentFragment();let i=0;
- for(const m of v.matchAll(zhR)){if(m.index>i)f.append(v.slice(i,m.index));const s=document.createElement("span");s.className="nw";s.textContent=m[0];f.append(s);i=m.index+m[0].length}
+ for(const m of v.matchAll(zhR)){if(m.index>i)f.append(v.slice(i,m.index));const s=document.createElement("bdi");s.className="nw";s.textContent=m[0];f.append(s);i=m.index+m[0].length}
  if(i<v.length)f.append(v.slice(i));n.replaceWith(f)}};
 function zhT(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),g=S.lang!=="zh",T=[];let n;while(n=w.nextNode()){const e=n.parentElement;if(!e||e.closest("script,style,.wordmark")||g&&e.closest(".phone.r-guest .body"))continue;const v=zhS(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;T.push(n)}zhJ(T);zhN(T);
  document.querySelectorAll("[placeholder],[aria-label],[title]").forEach(e=>{if(g&&e.closest(".phone.r-guest .body"))return;for(const a of["placeholder","aria-label","title"]){const v=e.getAttribute(a);if(v){const t=zhS(v);if(t!==v)e.setAttribute(a,t)}}})}/*}ZH*/
